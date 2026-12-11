@@ -641,6 +641,20 @@ that will not build or a query that throws degrades to the plain substring filte
 the generator skips unreadable category files and refuses to replace a good library with
 an empty one.
 
+**Coverage.** `node scripts/ucs-synonym-coverage.mjs` writes
+[`Documentation/Specs/ucs_synonym_coverage.md`](Documentation/Specs/ucs_synonym_coverage.md):
+how many thesaurus words reach each subcategory beyond its own vocabulary, and each
+word's *spread* — the subcategories its rings add beyond their strongest UCS word, which
+is what a loose ring ("bass" the fish and the instrument) shows up as.
+`test/ucs-synonym-coverage.test.mjs` holds both against the hand-kept ratchet
+`test/ucs-synonym-coverage.baseline.json`: every subcategory reached by at least `floor`
+words (4 today; it only rises), and no thesaurus word with a spread over 20 unless it is
+on the grandfathered list (the broad impact and texture words), which only shrinks.
+
+**Source.** Every thesaurus ring is written by hand for this project (MIT, like the rest
+of the repo); no lexical database is imported. A ring is added only when the coverage
+report shows what it reaches and the tests still pass.
+
 ### Calibrating the signatures against FSD50K
 
 Those signatures began as *reasoned* numbers — derived from physics and from the UCS

@@ -1,5 +1,5 @@
 {
-  "_about": "Hand-kept second ring of the UCS synonym library (see src/ucsSynonyms.ts). Each ring is a set of interchangeable words; at least one word in every ring must be UCS vocabulary (a category, subcategory or UCS synonym in src/ucsSynonyms.json) — test/ucs-synonyms.test.mjs enforces it. A search reaches its rings ONE hop, never ring-to-ring. Add words freely; keep rings tight — a loose ring is a wrong search hit for everyone.",
+  "_about": "Hand-kept second ring of the UCS synonym library (see src/ucsSynonyms.ts). Each ring is a set of interchangeable words; at least one word in every ring must be UCS vocabulary (a category, subcategory or UCS synonym in src/ucsSynonyms.json) — test/ucs-synonyms.test.mjs enforces it. A search reaches its rings ONE hop, never ring-to-ring. Add words freely; keep rings tight — a loose ring is a wrong search hit for everyone. Every ring is written by hand for this project (MIT); no lexical database is imported. Check a change with node scripts/ucs-synonym-coverage.mjs (report: Documentation/Specs/ucs_synonym_coverage.md) and test/ucs-synonym-coverage.test.mjs.",
   "rings": [
     ["car", "automobile", "sedan", "hatchback", "coupe", "convertible", "station wagon", "motorcar", "compact", "suv", "jeep", "minivan", "limo", "limousine", "taxi", "cab"],
     ["truck", "lorry", "semi", "eighteen wheeler", "18 wheeler", "pickup truck", "dump truck", "tow truck", "rig", "tractor trailer"],
@@ -305,6 +305,16 @@
     ["walkway", "hallway", "corridor", "hall", "passage", "foyer", "lobby", "vestibule"],
     ["room", "interior", "indoor", "indoors", "inside", "chamber"],
     ["distant", "far", "faraway", "far off", "remote"],
-    ["close", "near", "nearby", "close up", "closeup", "close mic", "close miked", "intimate", "detailed", "foreground"]
+    ["close", "near", "nearby", "close up", "closeup", "close mic", "close miked", "intimate", "detailed", "foreground"],
+    ["pfx", "production effects", "production fx", "location effects", "practical effects"],
+    ["demo", "mock up", "mockup", "temp track", "guide track", "scratch track"],
+    ["trademark", "sonic logo", "audio logo", "sound logo", "sonic branding", "audio branding"],
+    ["wip", "rough cut", "rough mix", "scratch mix", "half finished"],
+    ["wtf", "bizarre", "oddity", "unidentified", "mystery sound", "what is that"],
+    ["restraints", "leg irons", "ball and chain", "chain gang"],
+    ["cataclysm", "apocalypse", "armageddon", "doomsday", "end of the world", "devastation", "act of god", "force majeure"],
+    ["objects", "item", "knickknack", "knick knack", "bric a brac", "odds and ends"],
+    ["hawser", "mooring line", "dock line", "towline", "tow rope"],
+    ["gator", "ute", "utility vehicle", "golf cart", "work cart", "farm vehicle"]
   ]
 }
