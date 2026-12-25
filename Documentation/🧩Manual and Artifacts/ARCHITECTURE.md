@@ -62,16 +62,14 @@ graphics_suite_rs/lib/ocr.rs    OCR is Tesseract's: the image is piped to `tesse
                                 "10-AE" by default, reads right with psm 8/13 + a whitelist
                                 (whitelisted runs add `hocr` with char boxes: Tesseract gives
                                 such words conf 0, so chars take their hOCR x_conf, words the mean)
-01_CAPTURES … 08_VISUALIZERS/   hub folders: symlinks to each Scanalyzer softapp, by stage
-                                each module's own display.json is its menu entry; there is
-                                no suite-wide manifest (SCANALIZER_DYNAMIC_MANIFEST.json named
-                                pre-reorg paths, was read by nothing, removed 2026-10-30)
+01_CAPTURES … 08_VISUALIZERS/   hub folders, one README each; the suite members are data
+                                (SUITE/suite.json)
 SCANNER.Scanalyze/, Crawler.Like.Audio/   submodules
 ```
 
 ## Screens
 
-`TAB_IDS` in `App.tsx`: `scanalyze` (pick a folder, scan), `devices` (bench devices,
+`TAB_IDS` in `App.tsx`: `scanalyze` (pick a folder, scan), `song` (assay a song, `SongTab`), `devices` (bench devices,
 `DevicesTab`), `cloud` (3D, `CloudTab` hosting VISUALIZER.Like.audio `3d.html`, records from `CloudTab/cloudRecords.ts`), `faceball` (4D), `stats` (2D),
 `groups`, `examiner`, `favorites`, `extractor`, `rename`. `scripts/check-mount-reach.mjs`
 fails if a screen component exists that none of these can reach.
@@ -118,7 +116,7 @@ re-analysed; `--force` ignores every sidecar.
 
 | Command | Holds |
 |---|---|
-| `npm test` | 57 cases: depth axis, percent-fill hosts, puck qualification/flyability, sense and stall notices, stale window, UCS synonyms, the convert job (with a live round trip to the worker when ws://127.0.0.1:9001 answers; skipped otherwise) |
+| `npm test` | Unit cases: depth axis, percent-fill hosts, puck qualification/flyability, sense and stall notices, stale window, UCS synonyms, the convert job (with a live round trip to the worker when ws://127.0.0.1:9001 answers; skipped otherwise) |
 | `npm run build` | `tsc -b` then `vite build` |
 | `node scripts/check-mount-reach.mjs` | every screen reachable from `main.tsx` |
 | `node scripts/check-public-api.mjs` | every served `.php` has a caller |

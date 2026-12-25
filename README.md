@@ -130,11 +130,10 @@ oa_sample_analyzer <dir> [--out <path>] [--workers <n>] [--max-len <s>]
 ## Deployment
 
 This repo has no deploy workflow of its own any more (`.github/` was removed in
-`53236b7`). The parent APK.audio CI (`.github/workflows/ci.yml`, "Build the Scanalyzer")
+`53236b7`). The parent APK.audio deploy (root `.apk.deploy.ini`, run by `.apk.scripts/deploy_all.py`)
 builds both wasm cores with `wasm-pack`, runs `npm ci` and `npx vite build --base ./`
-— **`tsc` is skipped on purpose**, so a type error does not take the windows down (the root
-`.github/workflows/scanalyzer.yml` runs tsc, `npm test`, the gates and `cargo test` beside it,
-without gating the deploy) — and
+— **`tsc` is skipped on purpose**, so a type error does not take the windows down (run
+`Docker/check.sh` for tsc, `npm test`, lint and `cargo test`; it does not gate the deploy) — and
 publishes `Web_Front/dist/` under
 `/APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/`, where the
 APK:OS Scanalyzer tiles open it. <https://scanalyzer.like.audio> is the app's public home.
@@ -918,3 +917,10 @@ uploaded. What differs from the desktop build:
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 14/14 since 2026-11-12 00:40 EST — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
+
+## Documentation
+
+- [Manual](Documentation/🧩Manual%20and%20Artifacts/MANUAL.md)
+- [Contracts](Documentation/🤝Standards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/🏛Philosophy/CHARACTER.md)
+- [Development ideas](Documentation/💡Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)

@@ -13,7 +13,7 @@ the web page and the Tauri window.
 
 - Browser: `Web_Front/wasm_analyzer` wraps the crate with `wasm-bindgen`; `ScanalyzeTab.tsx`
   starts one `wasmWorker.ts` per `navigator.hardwareConcurrency`.
-- Desktop: `Web_Front/src-tauri/Cargo.toml` links `oa-sample-analyzer` by path, and
+- Desktop: `Web_Front/src-tauri/Cargo.toml` links `oa-sample-analyzer` by git `rev`, and
   `start_analysis` (`src-tauri/src/lib.rs`) spawns the CLI built from the same crate
   (`analyzer_binary()`; `Web_Front/desktop.py` `build_analyzer` builds it first so the desktop never runs a
   stale engine).

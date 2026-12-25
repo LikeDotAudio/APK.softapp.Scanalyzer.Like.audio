@@ -6,7 +6,7 @@ How it is built, tested and shipped, and where it lands.
 
 | Target | What arrives | How |
 |---|---|---|
-| **apk.audio** (the OS windows) | `Web_Front/dist/` at `/APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/` | APK.audio root `.github/workflows/ci.yml`, *Deploy* job |
+| **apk.audio** (the OS windows) | `Web_Front/dist/` at `/APK:Softapps/SCANALYZER_SUITE/SCANALYZER.Like.audio/Web_Front/dist/` | APK.audio root `.apk.deploy.ini` (`.apk.scripts/deploy_all.py`) |
 | **WEB.Frontend-Assets image** | the whole `PODS/POD.THIN/Softapps` tree, sources as checked out | `WEB.Frontend-Assets/Docker/Dockerfile` `COPY ["PODS/POD.THIN/Softapps", …]` |
 | **scan-api container** (bench) | `db_status.php`, `get_peaks.php`, `upload_peak.php` (+ `db.php`, `upload_columns.json`) on php-fpm :9000 | `Docker/docker-compose.yml` (project `apk-audio`), image `scanalyzer-api:local` |
 | **scanalyzer.like.audio** | the app's public home and the cPanel PHP endpoints the desktop uploads to | no workflow in this repo (see *Not automated*) |
@@ -15,7 +15,7 @@ How it is built, tested and shipped, and where it lands.
 
 ## Build
 
-- **Web.** The root CI step *Build the Scanalyzer* runs, in `Web_Front/`:
+- **Web.** The root `.apk.deploy.ini` steps run, in `Web_Front/`:
   `wasm-pack build wasm_analyzer --target web --release`,
   `wasm-pack build wasm_extractor --target web --release`, `npm ci`,
   `npx vite build --base ./` (relative base, because the bundle is served from a deep path; vite.config.ts now sets `base: './'` itself).
@@ -42,18 +42,13 @@ The worker: `cargo test` in `graphics_suite_rs/SRC` (needs the APK.audio checkou
 `apk-plugin-runner` and `apkaudio-contracts` by path); after a change to `graphics_suite_rs/lib`
 or `SRC/`, `docker compose -f PODS/POD.workers/Docker/docker-compose.yml up -d --build graphics-suite`.
 
-In CI, the APK.audio root `.github/workflows/scanalyzer.yml` runs all of the above except the
-desktop crate on every push that moves this submodule, the engine, the extractor or the UCS
-data: it builds the two wasm cores (tsc resolves them through the gitignored `pkg/`), then `npm ci`, `npm test`, `tsc -b`, `oxlint src`, the four gates, `gen:ucs-index --check`, and both
-`cargo test`s. It lives at the root, not here, because the wasm cores and the UCS mirror build
-from sibling submodules a lone clone of this repo does not have. It does not gate the deploy.
+The root `.github/workflows/` folder is gone, so no hosted CI runs these checks. They run by hand.
 The repo's smoke result is in [SMOKE.md](../🧩Manual%20and%20Artifacts/SMOKE.md).
 
 ## Not automated
 
-- **The deploy does not wait for the tests.** The root deploy builds with `vite build` only;
-  `scanalyzer.yml` goes red beside it but does not stop it. `cargo check` of the desktop crate
-  runs only by hand.
+- **The deploy does not wait for the tests.** The root deploy builds with `vite build` only.
+  `Docker/check.sh` and `cargo check` of the desktop crate run only by hand.
 - **scanalyzer.like.audio is not deployed from here.** This repo's own `.github/` was removed
   in `53236b7`. The `public/api/*.php` files there use the placeholder
   `GITHUB_SECRET_DB_PASSWORD` when `SCAN_DB_PASS` is unset; whatever substitutes it on that
