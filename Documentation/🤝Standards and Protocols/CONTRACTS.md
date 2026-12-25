@@ -68,7 +68,7 @@ The YouTube worker finds the runner library by `APK_PLUGIN_RUNNER_PATH` (`apk_wo
 | `TAURI_ENV_PLATFORM`, `APK_BUNDLE_VIZ` | either one copies the built viewers into `dist/viz/` (`Web_Front/vite.config.ts:18-30`) |
 | `scripts/gen-ucs-index.mjs [ucsDir] [--check]`, `gen-ucs-synonyms.mjs [ucsDir]` | UCS folder from the argument, else `UCS_DIR`, else `DATATYPE.soundfx.UCS` |
 | `tools/cdp.mjs` | Chrome at `APK_CHROME`, default `/usr/bin/google-chrome` |
-| `tools/api/describe_db.py` | needs `SCAN_DB_USER`, `_PASS`, `_NAME`; `SCAN_DB_HOST` optional |
+| `tools/api/describe_db.py` | needs `SCAN_DB_USER`, `SCAN_DB_PASS`, `SCAN_DB_NAME`; `SCAN_DB_HOST` optional (`describe_db.py:12-22`) |
 
 ## File formats
 | Format | Where |
